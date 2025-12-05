@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            text-align: center;
+            padding-top: 80px;
+        }
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 16px;
+            text-decoration: none;
+            color: white;
+        }
+        .google-btn {
+            background-color: #4285F4;
+        }
+        .logout-btn {
+            background-color: #d9534f;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Welcome to My App</h1>
+
+    {% if user.is_authenticated %}
+        <p>Hello, <strong>{{ user.first_name }} {{ user.last_name }}</strong>!</p>
+        <p>Email: {{ user.email }}</p>
+
+        <a href="{% url 'logout_view' %}" class="btn logout-btn">Logout</a>
+
+    {% else %}
+        <a href="{% url 'signin' %}" class="btn google-btn">Login with Google</a>
+    {% endif %}
+
+</body>
+</html>
